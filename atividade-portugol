@@ -1,0 +1,72 @@
+
+programa
+{
+    funcao inicio()
+    {
+        inteiro V[21]
+        inteiro indice, i = 0
+        inteiro numero = 10
+        inteiro somatorio = 0
+        inteiro maior, menor
+        real media
+
+        escreva("Digite um indice entre 2 e 8: ")
+        leia(indice)
+
+        enquanto (indice < 2 ou indice > 8)
+        {
+            escreva("Digite um valor entre 2 e 8: ")
+            leia(indice)
+        }
+
+        // Multiplicação e armazenamento no vetor
+        enquanto (numero <= 30)
+        {
+            V[i] = numero * indice
+            somatorio = somatorio + V[i]
+
+            i++
+            numero++
+        }
+
+        // Maior e menor produto
+        maior = V[0]
+        menor = V[0]
+
+        i = 0
+
+        enquanto (i < 21)
+        {
+            se (V[i] > maior)
+            {
+                maior = V[i]
+            }
+
+            se (V[i] < menor)
+            {
+                menor = V[i]
+            }
+
+            i++
+        }
+
+        // Imprimir do ultimo ao primeiro
+        escreva("\nVetor em ordem inversa:\n")
+
+        i = 20
+
+        enquanto (i >= 0)
+        {
+            escreva(V[i], " ")
+            i--
+        }
+
+        // Calcular a media
+        media = somatorio / 21.0
+
+        escreva("\nSomatorio: ", somatorio)
+        escreva("\nMaior produto: ", maior)
+        escreva("\nMenor produto: ", menor)
+        escreva("\nMedia dos produtos: ", media)
+    }
+}
